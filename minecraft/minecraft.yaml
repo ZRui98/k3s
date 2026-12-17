@@ -35,7 +35,7 @@ metadata:
     app: minecraft
 spec:
   serviceName: minecraft-server
-  replicas: 1
+  # replicas is omitted on purpose: mc-router scales this between 0 and 1
   selector:
     matchLabels:
       app: minecraft
@@ -44,6 +44,8 @@ spec:
       labels:
         app: minecraft
     spec:
+      # Allow time for the world to save when mc-router scales down
+      terminationGracePeriodSeconds: 120
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:

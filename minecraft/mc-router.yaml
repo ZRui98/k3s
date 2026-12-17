@@ -5,26 +5,52 @@ metadata:
   namespace: minecraft
 ---
 apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
+kind: Role
 metadata:
   name: mc-router
+  namespace: minecraft
 rules:
 - apiGroups: [""]
   resources: ["services"]
   verbs: ["watch", "list"]
+- apiGroups: ["apps"]
+  resources: ["statefulsets"]
+  verbs: ["watch", "list", "patch"]
+- apiGroups: ["apps"]
+  resources: ["statefulsets/scale"]
+  verbs: ["get"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
+kind: RoleBinding
 metadata:
   name: mc-router
+  namespace: minecraft
 roleRef:
   apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
+  kind: Role
   name: mc-router
 subjects:
 - kind: ServiceAccount
   name: mc-router
   namespace: minecraft
+---
+# Only these players can wake the server; keep in sync with WHITELIST in
+# minecraft.yaml. mc-router must be restarted to pick up changes.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mc-router-allow-deny
+  namespace: minecraft
+data:
+  allow-deny.json: |
+    {
+      "global": {
+        "allowlist": [
+          {"name": "dunkjog", "uuid": "87aa7d6e-9ea5-4e26-8655-503ec66e0de9"},
+          {"name": "EternalOverlord", "uuid": "baec1b1a-c945-4fa0-9911-c0c5605e2aca"}
+        ]
+      }
+    }
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -55,11 +81,19 @@ spec:
                 - compute
       containers:
       - name: mc-router
-        image: itzg/mc-router
+        image: itzg/mc-router:1.57.4
         imagePullPolicy: IfNotPresent
         args:
         - --in-kube-cluster
-        - --default=minecraft-server.minecraft.svc.cluster.local:25565
+        - --kube-namespace=minecraft
+        # No --default route: it can't auto-scale, and it exposes the server to IP scanners
+        - --auto-scale-up
+        - --auto-scale-down
+        - --auto-scale-down-after=20m
+        - --auto-scale-allow-deny=/config/allow-deny.json
+        - --auto-scale-asleep-motd=Server is asleep. Join to wake it up.
+        - --auto-scale-wake-kick-message=Server is starting. Try again in a few minutes.
+        - --auto-scale-wake-hold=5m
         ports:
         - name: minecraft
           containerPort: 25565
@@ -73,6 +107,14 @@ spec:
             cpu: "50m"
           limits:
             memory: "128Mi"
+        volumeMounts:
+        - name: allow-deny
+          mountPath: /config
+          readOnly: true
+      volumes:
+      - name: allow-deny
+        configMap:
+          name: mc-router-allow-deny
 ---
 apiVersion: v1
 kind: Service
