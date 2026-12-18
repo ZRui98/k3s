@@ -27,7 +27,7 @@ spec:
                 - storage
       containers:
       - name: db
-        image: postgres:11
+        image: postgres:17.12
         imagePullPolicy: IfNotPresent
         env:
         - name: POSTGRES_USER
@@ -39,10 +39,10 @@ spec:
               key: postgres-password.secret
         volumeMounts:
         - mountPath: /var/lib/postgresql/data
-          name: postgres-data
+          name: postgres17-data
   volumeClaimTemplates:
   - metadata:
-      name: postgres-data
+      name: postgres17-data
       annotations:
         backup.kubernetes.io/deltas: P1D P7D
     spec:
