@@ -57,7 +57,7 @@ spec:
                 - compute
       containers:
       - name: minecraft
-        image: itzg/minecraft-server:java17
+        image: itzg/minecraft-server:java21
         imagePullPolicy: IfNotPresent
         ports:
         - name: minecraft
@@ -73,23 +73,20 @@ spec:
         - name: WHITELIST
           value: "dunkjog,EternalOverlord"
         - name: TYPE
-          value: "FORGE"
+          value: "NEOFORGE"
         - name: VERSION
-          value: "1.20.1"
-        - name: FORGE_VERSION
-          value: "47.4.13"
-        - name: GENERIC_PACKS
-          value: "TerraFirmaGreg-Modern-0.13.10-serverpack"
-        - name: GENERIC_PACKS_PREFIX
-          value: "https://github.com/TerraFirmaGreg-Team/Modpack-Modern/releases/download/0.13.10/"
-        - name: GENERIC_PACKS_SUFFIX
-          value: ".zip"
+          value: "1.21.1"
+        - name: NEOFORGE_VERSION
+          value: "21.1.268"
+        # Custom Prism Launcher export, uploaded to the data PVC with kubectl cp
+        - name: GENERIC_PACK
+          value: "/data/packs/Shitlords-server-20261218.zip"
         - name: SKIP_GENERIC_PACK_UPDATE_CHECK
           value: "true"
         - name: DIFFICULTY
           value: "hard"
         - name: LEVEL
-          value: "tfg"
+          value: "shitlords"
         - name: MEMORY
           value: "5G"
         resources:
