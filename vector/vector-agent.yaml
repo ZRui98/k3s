@@ -83,7 +83,7 @@ data:
           - kubernetes_container_logs
         type: elasticsearch
         endpoints:
-          - "http://vlogs-vm-logs.vm.svc:9428/insert/elasticsearch/"
+          - "http://vlsingle-vm-logs.vm.svc:9428/insert/elasticsearch/"
         encoding:
           except_fields:
             - "kubernetes"
