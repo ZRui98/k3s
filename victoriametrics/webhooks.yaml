@@ -1,4 +1,4 @@
-
+---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingWebhookConfiguration
 metadata:
@@ -13,6 +13,46 @@ metadata:
     app.kubernetes.io/part-of: vm-operator
   name: vm-validating-webhook-configuration
 webhooks:
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: vm-webhook-service
+      namespace: vm
+      path: /validate-operator-victoriametrics-com-v1-vlsingle
+  failurePolicy: Fail
+  name: vvlsingle.kb.io
+  rules:
+  - apiGroups:
+    - operator.victoriametrics.com
+    apiVersions:
+    - v1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - vlsingle
+  sideEffects: None
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: vm-webhook-service
+      namespace: vm
+      path: /validate-operator-victoriametrics-com-v1-vlcluster
+  failurePolicy: Fail
+  name: vvlcluster.kb.io
+  rules:
+  - apiGroups:
+    - operator.victoriametrics.com
+    apiVersions:
+    - v1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - vlcluster
+  sideEffects: None
 - admissionReviewVersions:
   - v1
   clientConfig:
@@ -159,6 +199,46 @@ webhooks:
     service:
       name: vm-webhook-service
       namespace: vm
+      path: /validate-operator-victoriametrics-com-v1beta1-vmnodescrape
+  failurePolicy: Fail
+  name: vvmnodescrape.kb.io
+  rules:
+  - apiGroups:
+    - operator.victoriametrics.com
+    apiVersions:
+    - v1beta1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - vmnodescrapes
+  sideEffects: None
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: vm-webhook-service
+      namespace: vm
+      path: /validate-operator-victoriametrics-com-v1beta1-vmpodscrape
+  failurePolicy: Fail
+  name: vvmpodscrape.kb.io
+  rules:
+  - apiGroups:
+    - operator.victoriametrics.com
+    apiVersions:
+    - v1beta1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - vmpodscrapes
+  sideEffects: None
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: vm-webhook-service
+      namespace: vm
       path: /validate-operator-victoriametrics-com-v1beta1-vmrule
   failurePolicy: Fail
   name: vvmrule.kb.io
@@ -172,6 +252,46 @@ webhooks:
     - UPDATE
     resources:
     - vmrules
+  sideEffects: None
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: vm-webhook-service
+      namespace: vm
+      path: /validate-operator-victoriametrics-com-v1beta1-vmscrapeconfig
+  failurePolicy: Fail
+  name: vvmscrapeconfig.kb.io
+  rules:
+  - apiGroups:
+    - operator.victoriametrics.com
+    apiVersions:
+    - v1beta1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - vmscrapeconfigs
+  sideEffects: None
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: vm-webhook-service
+      namespace: vm
+      path: /validate-operator-victoriametrics-com-v1beta1-vmservicescrape
+  failurePolicy: Fail
+  name: vvmservicescrape.kb.io
+  rules:
+  - apiGroups:
+    - operator.victoriametrics.com
+    apiVersions:
+    - v1beta1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - vmservicescrapes
   sideEffects: None
 - admissionReviewVersions:
   - v1
@@ -199,6 +319,26 @@ webhooks:
     service:
       name: vm-webhook-service
       namespace: vm
+      path: /validate-operator-victoriametrics-com-v1beta1-vmstaticscrape
+  failurePolicy: Fail
+  name: vvmstaticscrape.kb.io
+  rules:
+  - apiGroups:
+    - operator.victoriametrics.com
+    apiVersions:
+    - v1beta1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - vmstaticscrapes
+  sideEffects: None
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: vm-webhook-service
+      namespace: vm
       path: /validate-operator-victoriametrics-com-v1beta1-vmuser
   failurePolicy: Fail
   name: vvmuser.kb.io
@@ -212,4 +352,44 @@ webhooks:
     - UPDATE
     resources:
     - vmusers
+  sideEffects: None
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: vm-webhook-service
+      namespace: vm
+      path: /validate-operator-victoriametrics-com-v1beta1-vmprobe
+  failurePolicy: Fail
+  name: vvmprobe.kb.io
+  rules:
+  - apiGroups:
+    - operator.victoriametrics.com
+    apiVersions:
+    - v1beta1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - vmprobes
+  sideEffects: None
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: vm-webhook-service
+      namespace: vm
+      path: /validate-operator-victoriametrics-com-v1-vmanomaly
+  failurePolicy: Fail
+  name: vvmanomaly.kb.io
+  rules:
+  - apiGroups:
+    - operator.victoriametrics.com
+    apiVersions:
+    - v1beta1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - vmanomalies
   sideEffects: None
