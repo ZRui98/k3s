@@ -14,7 +14,7 @@ metadata:
     app.kubernetes.io/component: Agent
     app.kubernetes.io/instance: vector
     app.kubernetes.io/name: vector
-    app.kubernetes.io/version: 0.44.0-distroless-libc
+    app.kubernetes.io/version: 0.64.0-distroless-libc
   name: vector
   namespace: vector
 ---
@@ -25,7 +25,7 @@ metadata:
     app.kubernetes.io/component: Agent
     app.kubernetes.io/instance: vector
     app.kubernetes.io/name: vector
-    app.kubernetes.io/version: 0.44.0-distroless-libc
+    app.kubernetes.io/version: 0.64.0-distroless-libc
   name: vector
 rules:
 - apiGroups:
@@ -45,7 +45,7 @@ metadata:
     app.kubernetes.io/component: Agent
     app.kubernetes.io/instance: vector
     app.kubernetes.io/name: vector
-    app.kubernetes.io/version: 0.44.0-distroless-libc
+    app.kubernetes.io/version: 0.64.0-distroless-libc
   name: vector
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -63,7 +63,6 @@ data:
     api:
       enabled: true
       address: 127.0.0.1:8686
-      playground: false
     sources:
       kubernetes_logs:
         type: kubernetes_logs
@@ -102,7 +101,7 @@ metadata:
     app.kubernetes.io/component: Agent
     app.kubernetes.io/instance: vector
     app.kubernetes.io/name: vector
-    app.kubernetes.io/version: 0.44.0-distroless-libc
+    app.kubernetes.io/version: 0.64.0-distroless-libc
   name: vector
   namespace: vector
 ---
@@ -113,7 +112,7 @@ metadata:
     app.kubernetes.io/component: Agent
     app.kubernetes.io/instance: vector
     app.kubernetes.io/name: vector
-    app.kubernetes.io/version: 0.44.0-distroless-libc
+    app.kubernetes.io/version: 0.64.0-distroless-libc
   name: vector
   namespace: vector
 spec:
@@ -155,7 +154,7 @@ spec:
           value: /host/proc
         - name: SYSFS_ROOT
           value: /host/sys
-        image: timberio/vector:0.44.0-distroless-libc
+        image: timberio/vector:0.64.0-distroless-libc
         imagePullPolicy: IfNotPresent
         name: vector
         ports:

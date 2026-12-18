@@ -28,7 +28,7 @@ spec:
                       - storage
       containers:
         - name: postgres
-          image: postgres:17
+          image: postgres:17.12
           imagePullPolicy: IfNotPresent
           env:
             - name: POSTGRES_PASSWORD

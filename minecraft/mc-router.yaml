@@ -81,7 +81,7 @@ spec:
                 - compute
       containers:
       - name: mc-router
-        image: itzg/mc-router:1.57.4
+        image: itzg/mc-router:1.58.0
         imagePullPolicy: IfNotPresent
         args:
         - --in-kube-cluster

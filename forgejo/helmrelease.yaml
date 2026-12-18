@@ -19,6 +19,8 @@ spec:
   driftDetection:
     mode: enabled
   values:
+    image:
+      tag: "15.0.14"
     strategy:
       type: Recreate
       rollingUpdate: {}
