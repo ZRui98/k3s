@@ -88,9 +88,8 @@ spec:
         - --kube-namespace=minecraft
         # No --default route: it can't auto-scale, and it exposes the server to IP scanners
         - --auto-scale-up
-        # Auto-sleep paused while the world is pre-generated with Chunky.
-        # - --auto-scale-down
-        # - --auto-scale-down-after=20m
+        - --auto-scale-down
+        - --auto-scale-down-after=20m
         - --auto-scale-allow-deny=/config/allow-deny.json
         - --auto-scale-asleep-motd=Server is asleep. Join to wake it up.
         - --auto-scale-wake-kick-message=Server is starting. Try again in a few minutes.
