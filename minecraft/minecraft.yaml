@@ -93,7 +93,7 @@ spec:
         - name: USE_AIKAR_FLAGS
           value: "true"
         # NeoForge's log4j2.xml plus one logger set to WARN: The Immersive Music Mod (timm)
-        # logs ~100 INFO lines/s from the server thread. File lives on the data PVC.
+        # logs ~100 INFO lines/s from the server thread (logger com.github.charlyb01.timm). File lives on the data PVC.
         - name: JVM_OPTS
           value: "-Dlog4j2.configurationFile=/data/log4j2-shitlords.xml"
         resources:
